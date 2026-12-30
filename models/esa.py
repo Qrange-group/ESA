@@ -6,7 +6,7 @@ import torch
 from torch.nn.parameter import Parameter
 
 
-__all__ = ["sem"]
+__all__ = ["esa"]
 
 
 def conv3x3(in_planes, out_planes, stride=1):
@@ -147,9 +147,9 @@ class Bottleneck(nn.Module):
         return out
 
 
-class SEM(nn.Module):
+class ESA(nn.Module):
     def __init__(self, depth, num_classes=1000, block_name="BasicBlock", info="normal"):
-        super(SEM, self).__init__()
+        super(ESA, self).__init__()
         # Model type specifies number of layers for CIFAR-10 model
         if block_name.lower() == "basicblock":
             assert (
@@ -222,8 +222,8 @@ class SEM(nn.Module):
         return x
 
 
-def sem(**kwargs):
+def esa(**kwargs):
     """
     Constructs a ResNet model.
     """
-    return SEM(**kwargs)
+    return ESA(**kwargs)

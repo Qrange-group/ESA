@@ -1,17 +1,17 @@
-# SEM: Switchable Excitation Module for Self-attention Mechanism
+# ESA: Excitation-Switchable Attention for convolutional neural networks
 
 ![GitHub](https://img.shields.io/github/license/gbup-group/DIANet.svg)
 ![GitHub](https://img.shields.io/badge/Qrange%20-group-orange)
 
-This repository is the implementation of "SEM: Switchable Excitation Module for Self-attention Mechanism" [[paper]](https://arxiv.org/abs/2209.05680)  on CIFAR-100 and CIFAR-10 datasets. 
+This repository is the implementation of "ESA: Excitation-Switchable Attention for convolutional neural networks" [[paper]](https://doi.org/10.1016/j.neucom.2023.126706) on CIFAR-100 and CIFAR-10 datasets.
 
 
 ## Introduction
 
-SEM is a self-attention module, which can automatically decide to select and integrate attention operators to compute attention maps.  
+ESA automatically selects and combines excitation modules to compute attention maps.
 
 <p align="center">
-  <img src="https://github.com/Qrange-group/SEM/blob/main/images/arch.png" width="600">
+  <img src="https://github.com/Qrange-group/ESA/blob/main/images/arch.png" width="600">
 </p>
 
 ## Requirement
@@ -24,24 +24,19 @@ pip install -r requirements.txt
 python run.py --dataset cifar100 --block-name bottleneck --depth 164 --epochs 164 --schedule 81 122 --gamma 0.1 --wd 1e-4
 ```
 
-## Results
-|                 |  Dataset  | original |  SEM  |
-|:---------------:|:------:|:--------:|:------:|
-|    ResNet164    |CIFAR10 |   93.39  |  94.95 |
-|    ResNet164    |CIFAR100|   74.30  |  76.76 |
-
-
-
-## Citing SEM
+## Citing ESA
 
 ```
-@article{zhong2022switchable,
-  title={Switchable Self-attention Module},
-  author={Zhong, Shanshan and Wen, Wushao and Qin, Jinghui},
-  journal={arXiv preprint arXiv:2209.05680},
-  year={2022}
+@article{zhong2023esa,
+  title={ESA: Excitation-Switchable Attention for convolutional neural networks},
+  author={Zhong, Shanshan and Huang, Zhongzhan and Wen, Wushao and Yang, Zhijing and Qin, Jinghui},
+  journal={Neurocomputing},
+  volume={557},
+  pages={126706},
+  year={2023},
+  publisher={Elsevier}
 }
 ```
 
 ## Acknowledgments
-Many thanks to [bearpaw](https://github.com/bearpaw) for his simple and clean [Pytorch framework](https://github.com/bearpaw/pytorch-classification) for image classification task.
+Many thanks to [bearpaw](https://github.com/bearpaw) for his simple and clean [Pytorch framework](https://github.com/bearpaw/pytorch-classification) for image classification task. We followed the training and testing protocols used in this framework.

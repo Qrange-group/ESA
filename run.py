@@ -109,9 +109,9 @@ parser.add_argument(
     "--arch",
     "-a",
     metavar="ARCH",
-    default="sem",
+    default="esa",
     choices=model_names,
-    help="model architecture: " + " | ".join(model_names) + " (default: sem)",
+    help="model architecture: " + " | ".join(model_names) + " (default: esa)",
 )
 parser.add_argument("--depth", type=int, default=29, help="Model depth.")
 parser.add_argument(
@@ -229,7 +229,7 @@ def main():
 
     # Model
     print("==> creating model '{}'".format(args.arch))
-    if args.arch.endswith("sem"):
+    if args.arch.endswith("esa"):
         model = models.__dict__[args.arch](
             num_classes=num_classes,
             depth=args.depth,
